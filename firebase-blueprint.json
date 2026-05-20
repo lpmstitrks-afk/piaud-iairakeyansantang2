@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "Pendaftar": {
+      "title": "Pendaftar",
+      "description": "Data pendaftaran mahasiswa baru",
+      "type": "object",
+      "properties": {
+        "nama": { "type": "string", "description": "Nama lengkap pendaftar" },
+        "email": { "type": "string", "format": "email", "description": "Alamat email" },
+        "telepon": { "type": "string", "description": "Nomor WhatsApp" },
+        "alamat": { "type": "string", "description": "Alamat domisili" },
+        "asalSekolah": { "type": "string", "description": "Asal sekolah menengah" },
+        "programStudi": { "type": "string", "description": "Program studi yang dipilih" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "Waktu pendaftaran" }
+      },
+      "required": ["nama", "email", "telepon", "alamat", "asalSekolah", "timestamp"]
+    },
+    "WebContent": {
+      "title": "WebContent",
+      "description": "Konten dinamis website",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["profile", "visimisi", "dosen", "berita", "hero", "gallery", "kurikulum", "kaprodi", "profil_lulusan", "visi_keilmuan"] },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "metadata": { "type": "object", "description": "Data tambahan sesuai tipe konten" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "content", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/pendaftar/{pendaftarId}": {
+      "schema": "Pendaftar",
+      "description": "Koleksi data pendaftar mahasiswa baru"
+    },
+    "/web_content/{contentId}": {
+      "schema": "WebContent",
+      "description": "Koleksi konten website (berita, hero, gallery, kurikulum, dll)"
+    }
+  }
+}
